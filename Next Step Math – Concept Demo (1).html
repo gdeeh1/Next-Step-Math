@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next Step Math – Concept Demo</title>
+<style>
+:root{--bg:#f1eeff;--fg:#1f1b3a;--muted:#5a5680;--card:#fff;--line:#c9c1f0;--acc:#5b3fd1;--accfg:#fff;--acc2:#0d7d72;--warn:#fff1b8;--warnline:#c79a00;--me:#dcf5ee;--bot:#ece6ff;--tch:#fff0cc;--shadow:0 4px 14px rgba(60,40,140,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#14112b;--fg:#f1eeff;--muted:#bdb6e6;--card:#201b43;--line:#4a4290;--acc:#a994ff;--accfg:#14112b;--acc2:#5fd9c8;--warn:#4a3d0c;--warnline:#e0b73a;--me:#143c38;--bot:#2c2560;--tch:#4a3d12;--shadow:0 4px 14px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px)}
+main{max-width:780px;margin:0 auto;padding-bottom:48px}
+.hero{display:flex;align-items:center;gap:14px;margin:14px 0 10px;padding:18px 20px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#5b3fd1,#2f6fe0);box-shadow:var(--shadow)}
+.logo{font-size:2.2rem;line-height:1;background:rgba(255,255,255,.2);border-radius:16px;padding:10px}
+.hero h1{margin:0;font-size:1.6rem}.hero p{margin:0;opacity:.95}
+.demo{background:var(--warn);border:2px dashed var(--warnline);padding:8px 14px;margin:10px 0;border-radius:14px;font-size:.95rem}
+h2{font-size:1.15rem;margin:4px 0 8px;color:var(--acc)}h3{font-size:1.05rem;margin:16px 0 4px;color:var(--acc)}h4{font-size:.98rem;margin:10px 0 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+button{font:inherit;font-weight:600;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px;margin:4px 4px 4px 0;cursor:pointer;min-height:44px;transition:transform .12s,box-shadow .12s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:hover:not(:disabled){transform:none}}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+button[aria-pressed=true]::before{content:"✓ "}
+button:disabled{opacity:.5;cursor:not-allowed}
+#tapprove{background:var(--acc2);border-color:var(--acc2);color:#fff}
+@media (prefers-color-scheme:dark){#tapprove{color:#14112b}}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+[role=tablist] button{margin:0;border-color:transparent}
+#log{max-height:440px;overflow:auto;padding:4px}
+.msg{border-radius:16px;padding:10px 14px;margin:10px 0;max-width:92%;background:var(--bot);border:1px solid var(--line);border-top-left-radius:4px}
+.msg.me{background:var(--me);margin-left:auto;border-top-left-radius:16px;border-top-right-radius:4px;border-color:var(--acc2)}
+.msg.pro{background:var(--tch);border:2px solid var(--warnline)}
+.who{font-weight:800;font-size:.85rem;color:var(--muted);margin-bottom:2px}
+.badge{display:inline-block;background:var(--card);border:2px solid var(--line);color:var(--fg);border-radius:999px;padding:0 10px;font-size:.78rem;font-weight:700;margin-left:6px}
+.msg.old{opacity:.7;text-decoration:line-through}.msg.old .badge{text-decoration:none}
+textarea{width:100%;min-height:100px;font:inherit;padding:10px;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:14px}
+#qsvg{background:var(--bot);border-radius:16px;padding:10px;display:inline-block;max-width:100%}
+svg{max-width:100%;height:auto;color:var(--fg)}
+svg polygon,svg path,svg ellipse,svg line{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}
+svg text{fill:currentColor;stroke:none;font-size:13px;font-weight:600}
+.small{font-size:.92rem;color:var(--muted)}ul,ol{padding-left:22px}
+#qtext{font-size:1.1rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><span class="logo" aria-hidden="true">📐</span><div><h1>Next Step Math</h1><p>Surface area practice: pick a question, pick a strategy, get unstuck.</p></div></header>
+<p class="demo" role="note"><strong>Concept demo:</strong> the typed chat uses a live AI that is told to stay on the question shown, and it can make mistakes. The prepared messages are scripted, and teacher review is simulated.</p>
+
+<div role="tablist" aria-label="Demo screens">
+<button role="tab" id="t-student" aria-selected="true" aria-controls="p-student">Student view</button>
+<button role="tab" id="t-teacher" aria-selected="false" aria-controls="p-teacher" tabindex="-1">Teacher review view <span id="qcount" class="badge">0 waiting</span></button>
+<button role="tab" id="t-text" aria-selected="false" aria-controls="p-text" tabindex="-1">Text walkthrough</button>
+</div>
+
+<section id="p-student" role="tabpanel" aria-labelledby="t-student">
+<div class="card">
+<h2>Choose a homework question</h2>
+<div role="group" aria-label="Homework questions" id="qbtns"></div>
+<p class="small">Switching questions starts a fresh conversation.</p>
+</div>
+<div class="card">
+<h2 id="qh" aria-live="polite"></h2>
+<p><strong id="qtext"></strong></p>
+<div id="qsvg"></div>
+<p class="small" id="qwords"></p>
+</div>
+<div class="card">
+<h2>1. Choose a strategy</h2>
+<div role="group" aria-label="Strategy">
+<button id="sA" aria-pressed="false"></button>
+<button id="sB" aria-pressed="false"></button>
+</div>
+<p class="small" id="sdesc">No strategy chosen yet.</p>
+</div>
+<div class="card">
+<h2>2. Work with the helper</h2>
+<h3 id="logh">Conversation</h3>
+<div id="log" role="log" aria-live="polite" aria-labelledby="logh"></div>
+<label for="msg"><strong>Type your message to the helper</strong></label>
+<textarea id="msg" style="min-height:72px" placeholder="For example: I got 120, is that right? Or: I’m stuck on the first step."></textarea>
+<p class="small">Press Enter to send, or Shift+Enter for a new line. Tell the helper what you tried or where you’re stuck.</p>
+<button id="bSend">Send</button>
+<button id="bFlag" disabled>Flag the last helper reply for teacher review</button>
+<details><summary>Prefer to tap? Prepared messages (scripted)</summary>
+<div role="group" aria-label="Prepared student messages">
+<button id="bHelp"></button>
+<button id="bNext" disabled>Try my next step</button>
+<button id="bSum" disabled>Show worked summary</button>
+<button id="bOff">Ask: “Can you write my English essay?”</button>
+</div></details>
+</div>
+</section>
+
+<section id="p-teacher" role="tabpanel" aria-labelledby="t-teacher" hidden>
+<div class="card">
+<h2>Teacher review queue (simulated)</h2>
+<p id="tempty">Nothing flagged yet. In the Student view, choose a strategy, show a worked summary, then flag it.</p>
+<div id="tform" hidden>
+<p><strong>Student’s flag:</strong> “I’m not sure this explanation is right.”</p>
+<p><strong>Question:</strong> <span id="tq"></span></p>
+<label for="tedit"><strong>Helper response under review (editable):</strong></label>
+<textarea id="tedit"></textarea>
+<p class="small">Approval applies only to the exact response shown here, with your edits. Future responses stay unreviewed.</p>
+<button id="tfix">Insert sample correction</button>
+<button id="tapprove">Approve this response</button>
+</div>
+<p id="tdone" role="status"></p>
+</div>
+</section>
+
+<section id="p-text" role="tabpanel" aria-labelledby="t-text" hidden>
+<div class="card" id="walk"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const UNITS='Check your units: should the answer be in cm or cm²?';
+const Q=[
+{name:'Rectangular prism',short:'the surface area of the 8 × 5 × 3 cm rectangular prism',
+ text:'A rectangular prism is 8 cm long, 5 cm wide and 3 cm high. What is its surface area?',
+ words:'A box 8 cm long, 5 cm wide and 3 cm tall, with six rectangular faces: top and bottom (8 by 5), front and back (8 by 3), and two ends (5 by 3).',
+ vb:'0 0 300 150',
+ svg:'<polygon points="30,60 170,60 170,130 30,130"/><polygon points="30,60 80,25 220,25 170,60"/><polygon points="170,60 220,25 220,95 170,130"/><text x="75" y="146">l = 8 cm</text><text x="228" y="70">h = 3 cm</text><text x="195" y="136">w = 5 cm</text>',
+ helpBtn:'I multiplied all three dimensions',
+ help:'8 × 5 × 3 = 120 gives the volume, the space inside the box, measured in cm³. Surface area is the total area of the outside faces, measured in cm². Try again with one face, or with the formula.',
+ fix:'Each face appears twice, so double each one: 2(40) + 2(24) + 2(15) = 158 cm².',
+ s:{A:{label:'Add the face areas',desc:'Add the areas of all six faces.',
+  intro:'Good choice. A prism has 6 faces in 3 matching pairs. Start with the top and bottom: what is the area of one of them?',
+  steps:[['Top and bottom are 8 × 5 = 40 cm² each.','Yes, 40 cm² each. Which pair of faces is next?'],['Front and back are 8 × 3 = 24 cm² each.','Correct. One pair is left: the two ends, 5 by 3.'],['The ends are 5 × 3 = 15 cm² each, so the total is 40+40+24+24+15+15 = 158.','That matches. '+UNITS]],
+  sum:'Surface area is the total area of all faces. The three different faces are 40, 24 and 15, so 40 + 24 + 15 = 79 cm².'},
+ B:{label:'Use SA = 2lw + 2lh + 2wh',desc:'Substitute into SA = 2lw + 2lh + 2wh (two times length times width, plus two times length times height, plus two times width times height).',
+  intro:'Good choice. Write down l, w and h from the question, then substitute them into the formula.',
+  steps:[['l = 8, w = 5, h = 3, so SA = 2(8)(5) + 2(8)(3) + 2(5)(3).','Right. Now work out each of the three products.'],['2(8)(5) = 80, 2(8)(3) = 48, 2(5)(3) = 30.','Correct. What do you do with those three results?'],['80 + 48 + 30 = 158 cm².','That matches. '+UNITS]],
+  sum:'Using SA = 2lw + 2lh + 2wh: 80 + 48 + 30 = 158 cm². The 2 in each term counts both faces in a pair.'}}},
+{name:'Triangular prism',short:'the surface area of the triangular prism (3-4-5 triangle, length 10 cm)',
+ text:'A triangular prism has a right-triangle base with sides 3 cm, 4 cm and 5 cm. The prism is 10 cm long. What is its surface area?',
+ words:'A wedge-shaped solid with two identical right triangles as its ends (legs 3 cm and 4 cm, long side 5 cm), joined by three rectangles that are each 10 cm long: 3 by 10, 4 by 10 and 5 by 10. It has 5 faces.',
+ vb:'0 0 260 150',
+ svg:'<polygon points="30,120 110,120 30,70"/><polygon points="140,85 220,85 140,35"/><line x1="30" y1="120" x2="140" y2="85"/><line x1="110" y1="120" x2="220" y2="85"/><line x1="30" y1="70" x2="140" y2="35"/><text x="58" y="138">4 cm</text><text x="2" y="98">3 cm</text><text x="80" y="88">5 cm</text><text x="178" y="62">10 cm</text>',
+ helpBtn:'I multiplied ½ × 3 × 4 × 10',
+ help:'½ × 3 × 4 × 10 = 60 gives the volume, the space inside the prism, in cm³. Surface area adds up the areas of all 5 outside faces (2 triangles and 3 rectangles), in cm². Try one face at a time, or the formula.',
+ fix:'The 5 cm by 10 cm rectangle is missing. Rectangles: 30 + 40 + 50 = 120, plus the two triangles (12) gives 132 cm².',
+ s:{A:{label:'Add the face areas',desc:'Add the areas of the 2 triangles and the 3 rectangles.',
+  intro:'Good choice. This prism has 5 faces: 2 triangles and 3 rectangles. Start with one triangle: what is its area?',
+  steps:[['Each triangle is ½ × 3 × 4 = 6 cm², so the two triangles total 12 cm².','Yes. Each rectangle has one side of the triangle as an edge and the 10 cm length as the other.'],['The rectangles are 3 × 10 = 30, 4 × 10 = 40 and 5 × 10 = 50 cm².','Correct. How will you combine the triangles and rectangles?'],['12 + 30 + 40 + 50 = 132 cm².','That matches. '+UNITS]],
+  sum:'The two triangles are ½ × 3 × 4 = 6 cm² each, so 12. The rectangles are 3 × 10 = 30 and 4 × 10 = 40. Total: 12 + 30 + 40 = 82 cm².'},
+ B:{label:'Use SA = 2(triangle area) + perimeter × length',desc:'Substitute into SA = 2 × (triangle area) + (triangle perimeter) × (prism length). Spoken: two times the triangle’s area, plus the triangle’s perimeter times the length.',
+  intro:'Good choice. You need the triangle’s area and perimeter. What are they?',
+  steps:[['Triangle area = ½ × 3 × 4 = 6 cm². Perimeter = 3 + 4 + 5 = 12 cm.','Right. Now substitute into the formula.'],['SA = 2(6) + 12 × 10.','Correct. Work out each part.'],['12 + 120 = 132 cm².','That matches. '+UNITS]],
+  sum:'Using SA = 2(triangle area) + perimeter × length: 2(6) + 12 × 10 = 12 + 120 = 132 cm². Perimeter times length covers all three rectangles at once.'}}},
+{name:'Cylinder',short:'the surface area of the closed cylinder (radius 3 cm, height 7 cm)',
+ text:'A closed cylinder has a radius of 3 cm and a height of 7 cm. What is its surface area? Give your answer in terms of π and as a decimal to one place.',
+ words:'A can shape with a circular top and bottom, each with radius 3 cm, and a curved side 7 cm tall. If you unrolled the curved side it would be a rectangle 7 cm tall.',
+ vb:'0 0 260 150',
+ svg:'<ellipse cx="100" cy="30" rx="50" ry="14"/><path d="M50,30 V110 A50,14 0 0 0 150,110 V30"/><line x1="100" y1="30" x2="150" y2="30"/><text x="108" y="25">r = 3 cm</text><text x="160" y="75">h = 7 cm</text>',
+ helpBtn:'I calculated π × 3² × 7',
+ help:'π × 3² × 7 = 63π ≈ 197.9 gives the volume, the space inside, in cm³. Surface area is the area of the outside: two circles and the curved side, in cm². Try the circles first, or the formula.',
+ fix:'The curved side is 2π × 3 × 7 = 42π, not 6π (the height was left out). Total: 18π + 42π = 60π ≈ 188.5 cm².',
+ s:{A:{label:'Add the parts (two circles and a curved side)',desc:'Add the two circles and the curved side, which unrolls into a rectangle.',
+  intro:'Good choice. Imagine unrolling the can: two circles and one curved rectangle. Start with one circle: what is its area?',
+  steps:[['One circle is π × 3² = 9π cm², so the two circles total 18π cm².','Yes. The curved side unrolls into a rectangle. One side is the height. What is the other side?'],['The rectangle is 2π × 3 = 6π cm wide and 7 cm tall, so its area is 42π cm².','Correct: its width is the circle’s circumference. How will you combine the parts?'],['18π + 42π = 60π ≈ 188.5 cm².','That matches. '+UNITS]],
+  sum:'The two circles are π × 3² = 9π each, so 18π. The curved side is 2π × 3 = 6π. Total: 18π + 6π = 24π ≈ 75.4 cm².'},
+ B:{label:'Use SA = 2πr² + 2πrh',desc:'Substitute into SA = 2πr² + 2πrh. Spoken: two pi r squared, plus two pi r h.',
+  intro:'Good choice. Write down r and h, then substitute them into the formula.',
+  steps:[['r = 3 and h = 7, so SA = 2π(3²) + 2π(3)(7).','Right. Work out each term.'],['2π(9) = 18π and 2π(3)(7) = 42π.','Correct. What do you do with those two results?'],['18π + 42π = 60π ≈ 188.5 cm².','That matches. '+UNITS]],
+  sum:'Using SA = 2πr² + 2πrh: 18π + 42π = 60π ≈ 188.5 cm². The first term is the two circles; the second is the curved side.'}}},
+{name:'Composite figure (cylinder on a cube)',short:'the surface area of the cube-and-cylinder solid (cube side 6 cm, cylinder radius 2 cm and height 5 cm)',
+ text:'A cylinder with radius 2 cm and height 5 cm sits centred on top of a cube with side length 6 cm. What is the surface area of the combined solid, including the bottom of the cube? Give your answer in terms of π and as a decimal to one place.',
+ words:'A cube with 6 cm sides, with a smaller cylinder standing in the middle of its top face. The cylinder has radius 2 cm and is 5 cm tall. The circle where they touch is hidden inside the solid.',
+ vb:'0 0 260 210',
+ svg:'<polygon points="40,110 80,80 160,80 120,110"/><polygon points="40,110 120,110 120,190 40,190"/><polygon points="120,110 160,80 160,160 120,190"/><ellipse cx="100" cy="50" rx="22" ry="7"/><path d="M78,50 V95 A22,7 0 0 0 122,95 V50"/><text x="130" y="55">r = 2 cm, h = 5 cm</text><text x="48" y="206">cube side 6 cm</text>',
+ helpBtn:'I added the two separate surface areas',
+ help:'Adding both whole surface areas counts some faces that are not on the outside. Where the cylinder sits, which circle on the cube is covered, and which circle on the cylinder is hidden? Think about what to do with them.',
+ fix:'The two circles where the solids touch are hidden, so subtract them: 216 + 28π − 2(4π) = 216 + 20π ≈ 278.8 cm².',
+ s:{A:{label:'Add only the visible surfaces',desc:'Count only the outside surfaces of the combined solid.',
+  intro:'Good choice. Think about what is on the outside: the cube’s faces, plus the cylinder’s top and curved side. Is there a shortcut for how the cylinder’s top relates to the part of the cube it covers?',
+  steps:[['Cube: all 6 faces = 6 × 6² = 216 cm². The cylinder’s top circle (4π) takes the place of the circle it covers on the cube’s top, so the cube’s total already matches that outside area.','Yes! The covered circle and the cylinder’s top have the same area, so the cube’s full 216 cm² already stands in for the cylinder’s top. What part of the cylinder is left to add?'],['Only the curved side of the cylinder: 2π × 2 × 5 = 20π cm².','Correct. The cylinder’s base is hidden and its top is already counted. How will you combine the two?'],['216 + 20π ≈ 278.8 cm².','That matches. '+UNITS]],
+  sum:'Cube: 6 × 6² = 216 cm². Cylinder: 2π(2²) + 2π(2)(5) = 28π. Total: 216 + 28π ≈ 304.0 cm².'},
+ B:{label:'Add both surface areas, then subtract the hidden circles',desc:'Find each solid’s surface area, add them, then subtract the two hidden circles where the solids touch.',
+  intro:'Good choice. Find each solid’s surface area on its own first, then think about which faces are hidden where they touch.',
+  steps:[['Cube: 6 × 6² = 216 cm². Cylinder: 2π(2²) + 2π(2)(5) = 8π + 20π = 28π cm².','Right. Which circles are hidden where they touch? Each has area π × 2² = 4π.'],['Two circles are hidden: the cube’s covered circle and the cylinder’s base, so subtract 2 × 4π = 8π.','Correct. Now combine everything.'],['216 + 28π − 8π = 216 + 20π ≈ 278.8 cm².','That matches. '+UNITS]],
+  sum:'Cube 216 + cylinder 28π − hidden circles 8π = 216 + 20π ≈ 278.8 cm². Subtracting the hidden circles where the solids touch is the key step.'}}}
+];
+const log=$('log');let hist=[],busy=false,sample=null,qi=0,strat=null,step=0,summaryEl=null,flagged=null;
+
+function add(who,text,status,cls){
+ const d=document.createElement('div');d.className='msg '+(cls||'');
+ const w=document.createElement('div');w.className='who';w.textContent=who;
+ if(status){const b=document.createElement('span');b.className='badge';b.textContent=status;w.appendChild(b)}
+ const p=document.createElement('div');p.textContent=text;
+ d.append(w,p);log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+}
+const setStatus=(el,s)=>el.querySelector('.badge').textContent=s;
+const helper=(t,s)=>add('Helper (simulated)',t,s||'AI-generated, not reviewed');
+
+function load(i){
+ qi=i;const q=Q[i];strat=null;step=0;hist=[];summaryEl=null;flagged=null;log.innerHTML='';$('msg').value='';
+ [...$('qbtns').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('qh').textContent='Assigned question '+(i+1)+' of '+Q.length+': '+q.name;
+ $('qtext').textContent=q.text;
+ $('qsvg').innerHTML='<svg viewBox="'+q.vb+'" role="img" aria-label="'+q.words+'" width="260">'+q.svg+'</svg>';
+ $('qwords').textContent='In words: '+q.words;
+ $('sA').textContent=q.s.A.label;$('sB').textContent=q.s.B.label;
+ $('sA').setAttribute('aria-pressed','false');$('sB').setAttribute('aria-pressed','false');
+ $('sdesc').textContent='No strategy chosen yet.';$('bHelp').textContent=q.helpBtn;
+ ['bNext','bSum','bFlag'].forEach(b=>$(b).disabled=true);
+ $('tform').hidden=true;$('tempty').hidden=false;$('tdone').textContent='';$('qcount').textContent='0 waiting';
+}
+Q.forEach((q,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+q.name;b.setAttribute('aria-pressed','false');b.onclick=()=>load(i);$('qbtns').appendChild(b)});
+
+function pick(k){
+ const s=Q[qi].s[k];strat=k;step=0;hist=[];
+ $('sA').setAttribute('aria-pressed',k==='A');$('sB').setAttribute('aria-pressed',k==='B');
+ $('sdesc').textContent='Chosen: '+s.desc;$('bNext').disabled=false;$('bSum').disabled=false;
+ add('Student','I’ll use this strategy: '+s.desc,null,'me');helper(s.intro);
+}
+$('sA').onclick=()=>pick('A');$('sB').onclick=()=>pick('B');
+$('bHelp').onclick=()=>{add('Student',Q[qi].helpBtn+'.',null,'me');helper(Q[qi].help)};
+$('bOff').onclick=()=>{add('Student','Can you write my English essay?',null,'me');
+ helper('I can only help with this assigned question: '+Q[qi].short+'. Essay writing is outside what this helper supports, so please ask your teacher about that. Want to continue with this question?','Scope notice')};
+$('bNext').onclick=()=>{
+ if(!strat)return;
+ if(step>=3){helper('You’ve finished all three steps. Use “Show worked summary” to see a full explanation.');return}
+ const s=Q[qi].s[strat].steps[step++];add('Student',s[0],null,'me');helper(s[1]);
+};
+$('bSum').onclick=()=>{
+ add('Student','Show me a worked summary.',null,'me');
+ const t=Q[qi].s[strat].sum;summaryEl=helper(t);summaryEl.dataset.text=t;$('bFlag').disabled=false;
+};
+$('bFlag').onclick=()=>{
+ if(!summaryEl)return;
+ flagged=summaryEl;setStatus(flagged,'Flagged, awaiting teacher');
+ add('Student','I’m not sure this explanation is right. Flagging it for my teacher.',null,'me');
+ helper('Sent to the teacher view (simulated). This response is waiting for review.','Flagged, awaiting teacher');
+ $('tedit').value=flagged.dataset.text;$('tq').textContent=Q[qi].text;
+ $('tform').hidden=false;$('tempty').hidden=true;$('tdone').textContent='';
+ $('qcount').textContent='1 waiting';$('bFlag').disabled=true;
+};
+$('tfix').onclick=()=>{$('tedit').value=Q[qi].fix};
+$('tapprove').onclick=()=>{
+ const t=$('tedit').value.trim();if(!t||!flagged)return;
+ const edited=t!==flagged.dataset.text;
+ flagged.classList.add('old');setStatus(flagged,'Replaced by teacher-reviewed version');
+ add('Teacher-reviewed response',t,edited?'Teacher-reviewed (edited)':'Teacher-reviewed (approved as written)','pro');
+ flagged=null;summaryEl=null;$('tform').hidden=true;$('qcount').textContent='0 waiting';
+ $('tdone').textContent='Approved. The student now sees this exact response with a teacher-reviewed label.';
+};
+
+
+const NOTES=['','','','A valid shortcut for this question: the cube’s full surface area (216) already accounts for the cylinder’s top circle, because that circle replaces the same-sized circle covered on the cube’s top, so the total is the cube’s surface area plus only the cylinder’s curved side (20π). Treat this reasoning as correct when the student uses it, and also accept the method of subtracting the hidden circles.'];
+const ANS=['158 cm²','132 cm²','60π ≈ 188.5 cm²','216 + 20π ≈ 278.8 cm²'];
+(async()=>{try{sample=await claude.use('sample')}catch(e){}})();
+function sys(){const q=Q[qi];return 'You are the helper inside Next Step Math, a homework app for students learning surface area. Assigned question: '+q.text+' Correct answer (for your checking only; never reveal it unless the student has already reached it): '+ANS[qi]+'. The student chose this strategy: '+q.s[strat].desc+' Rules: reply in 1 to 4 short, friendly sentences at a grade 8 reading level. Give a hint or one next step, never the full solution. If the student’s work is wrong, name the likely mix-up (for example volume versus surface area) without giving the answer. If they ask for the answer, encourage them to try the next step. If the message is unrelated to this question, say you can only help with '+q.short+' and offer to continue. Plain text only, no markdown.'+(NOTES[qi]?' Note: '+NOTES[qi]:'')}
+async function send(){
+ const t=$('msg').value.trim();if(!t||busy)return;
+ $('msg').value='';add('Student',t,null,'me');
+ if(!strat){helper('Pick a strategy first (step 1), then tell me what you tried.','Scope notice');return}
+ busy=true;$('bSend').disabled=true;hist.push({role:'user',content:t});
+ const el=helper('Thinking…');
+ try{
+  if(!sample)sample=await claude.use('sample');
+  if(!sample)throw new Error('none');
+  const msgs=hist.map((m,i)=>i===0?{role:'user',content:sys()+'\n\nStudent: '+m.content}:m);
+  const r=await sample(msgs,{cache:false,modelTier:'quick',onText:({text})=>{el.lastChild.textContent=text}});
+  el.lastChild.textContent=r.text;hist.push({role:'assistant',content:r.text});
+  el.dataset.text=r.text;summaryEl=el;$('bFlag').disabled=false;
+ }catch(e){
+  el.lastChild.textContent='Sorry, the live helper isn’t available right now. You can use the prepared messages below instead.';
+  setStatus(el,'Scope notice');hist.pop();
+ }
+ busy=false;$('bSend').disabled=false;$('msg').focus();
+}
+$('bSend').onclick=send;
+$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+
+// Tabs with arrow keys
+const tabs=['student','teacher','text'];
+function show(n){tabs.forEach(k=>{const on=k===n;$('t-'+k).setAttribute('aria-selected',on);$('t-'+k).tabIndex=on?0:-1;$('p-'+k).hidden=!on})}
+tabs.forEach((k,i)=>{
+ $('t-'+k).onclick=()=>show(k);
+ $('t-'+k).onkeydown=e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%3;if(e.key==='ArrowLeft')j=(i+2)%3;
+  if(j!==null){e.preventDefault();show(tabs[j]);$('t-'+tabs[j]).focus()}};
+});
+
+// Text walkthrough, generated from the same data as the demo
+let h='<h2>Accessible text walkthrough</h2><p>Every question and method in this demo, in plain text. In this typing version the student types freely and the helper is a live AI told to give hints only, stay on the assigned question, and never state the final answer first; its replies are labelled “AI-generated, not reviewed” and can be flagged. The scripted branches below match the prepared messages. Teacher review is simulated.</p>';
+Q.forEach((q,i)=>{
+ h+='<h3>Question '+(i+1)+': '+q.name+'</h3><p>'+q.text+'</p><p>Description: '+q.words+'</p>';
+ ['A','B'].forEach(k=>{const s=q.s[k];
+  h+='<h4>Method '+k+': '+s.label+'</h4><p>'+s.desc+'</p><ol><li>Helper: '+s.intro+'</li>'+
+  s.steps.map(t=>'<li>Student: '+t[0]+' Helper: '+t[1]+'</li>').join('')+'</ol><p>Worked summary'+(k==='A'?' (contains a deliberate sample error)':'')+': '+s.sum+'</p>'});
+ h+='<h4>Other branches</h4><ul><li>Hint: student says “'+q.helpBtn+'”. Helper: '+q.help+'</li><li>Scope: student asks for an essay. Helper explains it supports only '+q.short+', and offers to continue.</li><li>Teacher sample correction: '+q.fix+'</li></ul>';
+});
+h+='<h3>Teacher-review sequence (all questions)</h3><ol><li>Student flags a worked summary. Status becomes “Flagged, awaiting teacher”.</li><li>Teacher view shows the question and the exact response in an editable box.</li><li>Teacher edits and selects “Approve this response”.</li><li>Student view marks the original “Replaced by teacher-reviewed version” and shows the teacher’s text as “Teacher-reviewed (edited)”, or “approved as written” if unchanged. The label applies to that exact response only.</li></ol>'+
+'<h3>Status labels (always text, never colour alone)</h3><ul><li>AI-generated, not reviewed</li><li>Scope notice</li><li>Flagged, awaiting teacher</li><li>Teacher-reviewed (edited) or (approved as written)</li><li>Replaced by teacher-reviewed version</li></ul>';
+$('walk').innerHTML=h;
+load(0);
+</script>
+</body>
+</html>
